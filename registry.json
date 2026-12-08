@@ -1,0 +1,72 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "krill-blocks",
+  "homepage": "https://blocks.openkrill.app",
+  "items": [
+    {
+      "name": "ui-stream",
+      "type": "registry:lib",
+      "title": "UI Stream Hooks",
+      "description": "Stream reader, run-state reducer, and React hooks for Vercel AI SDK UI message streams. Live and replay modes, no ai package needed.",
+      "files": [
+        {
+          "path": "src/lib/ui-stream.ts",
+          "type": "registry:lib",
+          "target": "lib/ui-stream.ts"
+        },
+        {
+          "path": "src/lib/use-run.ts",
+          "type": "registry:lib",
+          "target": "lib/use-run.ts"
+        }
+      ]
+    },
+    {
+      "name": "run-trace",
+      "type": "registry:component",
+      "title": "Live Run Trace",
+      "description": "Stream one AI agent run on shadcn's Trace rows with live tool states, partial JSON input, tokens, Approve/Deny handlers, and a Stop button.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "badge",
+        "button",
+        "trace",
+        "https://blocks.openkrill.app/r/ui-stream.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/krill/run-trace.tsx",
+          "type": "registry:component",
+          "target": "components/krill/run-trace.tsx"
+        }
+      ]
+    },
+    {
+      "name": "budget-meter",
+      "type": "registry:component",
+      "title": "Agent Budget Meter",
+      "description": "Show spend, credits, or tokens against a limit with editable 80% warn and 95% critical levels, real over-limit percentages, and a limit forecast.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button",
+        "progress"
+      ],
+      "files": [
+        {
+          "path": "src/lib/budget.ts",
+          "type": "registry:lib",
+          "target": "lib/budget.ts"
+        },
+        {
+          "path": "src/components/krill/budget-meter.tsx",
+          "type": "registry:component",
+          "target": "components/krill/budget-meter.tsx"
+        }
+      ]
+    }
+  ]
+}
